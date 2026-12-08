@@ -52,3 +52,15 @@ export async function countsFor(ids) {
   const entries = await Promise.all(ids.map(async (id) => [id, summarise(await s.get(keyFor(id), { type: "json" }), now)]));
   return Object.fromEntries(entries);
 }
+
+// The most-clicked live gifts, best first. Ties go to whoever has more clicks in
+// the last week, then to whoever was clicked most recently. Gifts with no clicks
+// are left out.
+export async function topClicked(ids, limit = 8) {
+  const counts = await countsFor(ids);
+  return ids
+    .filter((id) => counts[id].total > 0)
+    .sort((a, b) => counts[b].total - counts[a].total || counts[b].last7 - counts[a].last7
+      || String(counts[b].last || "").localeCompare(String(counts[a].last || "")))
+    .slice(0, limit);
+}

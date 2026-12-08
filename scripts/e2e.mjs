@@ -140,6 +140,13 @@ try {
   assert.equal(r.json.counts["example-highbury-print"].total, 25);
   ok("25 simultaneous clicks are all counted");
 
+  // Readers' favourites: most-clicked live gifts, ids only, no numbers
+  r = await call("GET", "/api/popular");
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.ids.slice(0, 2), ["example-highbury-print", "example-wright-tee"], "ranked by clicks");
+  assert.ok(!JSON.stringify(r.json).includes("total"), "no click numbers in public data");
+  ok("Readers' favourites lists the most-clicked gifts, best first, without the numbers");
+
   // Reader suggestions
   const suggest = (b) => fetch(base + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(async (x) => ({ status: x.status, json: await x.json().catch(() => ({})) }));
   r = await suggest({ url: "https://sockcouncil.com/product/arsenal-socks-bundle/", why: "Bruised   Banana socks.", name: "Sam" });

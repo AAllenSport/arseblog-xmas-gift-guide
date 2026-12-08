@@ -69,6 +69,10 @@ Readers can recommend a gift from the form at the bottom of the guide (there's a
 
 The admin page shows how many times readers pressed **Buy now**: totals for all time, the last 7 days and today, a top-five list, and a count on each gift card. Press **Refresh** for the latest numbers. A click is counted once per gift per browser per day. It's anonymous (no cookies, no personal data), bots are ignored, and editors' own clicks on the public page count too.
 
+### Readers' favourites
+
+Below the last section, the public page shows the eight most-clicked live gifts as a ranked "Readers' favourites" list, with a "Top 8" link in the section bar. It works itself out from the Buy now clicks (all-time totals; ties go to the gift with more clicks this week), refreshes about every 15 minutes, never shows the click numbers, and ignores the price filter. It stays hidden until at least three gifts have been clicked. Hiding a gift removes it from the list too.
+
 ### Price filter
 
 Readers can filter the guide by budget: Any price, Under £15, £15–£40, £40 and up. It reads the number from each gift's Price field, so "£24.99" and "From £35" both work. Gifts with no price only appear under "Any price". To change the bands, edit `PRICE_BANDS` at the top of `public/assets/cards.js`.
@@ -120,6 +124,7 @@ netlify/functions/         server endpoints
   suggest.mjs              POST /api/suggest          a reader recommends a gift
   admin-suggestions.mjs    GET/DELETE /api/admin/suggestions  editors' suggestion inbox
   admin-clicks.mjs         GET  /api/admin/clicks     click counts for editors
+  popular.mjs              GET  /api/popular          ids of the 8 most-clicked live gifts (Readers' favourites)
   upload.mjs               POST /api/admin/upload     editor photo upload
   img.mjs                  GET  /img/:key             stored photos
 netlify/lib/
