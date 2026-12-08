@@ -55,12 +55,21 @@ export async function countsFor(ids) {
 
 // The most-clicked live gifts, best first. Ties go to whoever has more clicks in
 // the last week, then to whoever was clicked most recently. Gifts with no clicks
-// are left out.
-export async function topClicked(ids, limit = 8) {
-  const counts = await countsFor(ids);
-  return ids
-    .filter((id) => counts[id].total > 0)
-    .sort((a, b) => counts[b].total - counts[a].total || counts[b].last7 - counts[a].last7
-      || String(counts[b].last || "").localeCompare(String(counts[a].last || "")))
-    .slice(0, limit);
+// are left out, and no section gets more than `perSection` places, so the list
+// covers the whole guide rather than just its busiest shelf.
+export async function topClicked(items, limit = 8, perSection = 2) {
+  const counts = await countsFor(items.map((i) => i.id));
+  const ranked = items
+    .filter((i) => counts[i.id].total > 0)
+    .sort((a, b) => counts[b.id].total - counts[a.id].total || counts[b.id].last7 - counts[a.id].last7
+      || String(counts[b.id].last || "").localeCompare(String(counts[a.id].last || "")));
+  const used = {};
+  const out = [];
+  for (const it of ranked) {
+    if ((used[it.section] || 0) >= perSection) continue;
+    used[it.section] = (used[it.section] || 0) + 1;
+    out.push(it.id);
+    if (out.length === limit) break;
+  }
+  return out;
 }

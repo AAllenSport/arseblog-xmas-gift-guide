@@ -71,7 +71,7 @@ The admin page shows how many times readers pressed **Buy now**: totals for all 
 
 ### Readers' favourites
 
-Below the last section, the public page shows the eight most-clicked live gifts as a ranked "Readers' favourites" list, with a "Top 8" link in the section bar. It works itself out from the Buy now clicks (all-time totals; ties go to the gift with more clicks this week), refreshes about every 15 minutes, never shows the click numbers, and ignores the price filter. It stays hidden until at least three gifts have been clicked. Hiding a gift removes it from the list too.
+Below the last section, the public page shows eight of the most-clicked live gifts as a ranked "Readers' favourites" list, with a "Top 8" link in the section bar. It works itself out from the Buy now clicks (all-time totals; ties go to the gift with more clicks this week; at most two gifts from any one section, so it isn't all stocking fillers), refreshes about every 15 minutes, never shows the click numbers, and ignores the price filter. It stays hidden until at least three gifts have been clicked. Hiding a gift removes it from the list too.
 
 ### Price filter
 
@@ -124,7 +124,7 @@ netlify/functions/         server endpoints
   suggest.mjs              POST /api/suggest          a reader recommends a gift
   admin-suggestions.mjs    GET/DELETE /api/admin/suggestions  editors' suggestion inbox
   admin-clicks.mjs         GET  /api/admin/clicks     click counts for editors
-  popular.mjs              GET  /api/popular          ids of the 8 most-clicked live gifts (Readers' favourites)
+  popular.mjs              GET  /api/popular          ids of the 8 most-clicked live gifts, max 2 per section
   upload.mjs               POST /api/admin/upload     editor photo upload
   img.mjs                  GET  /img/:key             stored photos
 netlify/lib/
