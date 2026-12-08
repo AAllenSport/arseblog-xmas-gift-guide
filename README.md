@@ -46,6 +46,8 @@ The photos are copied onto the site when you save, so cards never break if a sho
 
 On each card in the admin page you can **Edit**, move it earlier or later (↑ ↓), **Hide** it (it becomes a draft only editors see) or **Delete** it.
 
+On the public page, the gifts in each section are shuffled into a random order on every visit, so no gift is always stuck at the bottom. The ↑ ↓ order only applies in the admin. To go back to a fixed order, remove the `order: Math.random()` line in `public/index.html`.
+
 **Refresh from link** (inside Edit) re-reads the shop page. It adds any new photos, updates the price, and fills in the name, shop or description only if those are empty, so your own wording is kept.
 
 ### When a shop won't cooperate

@@ -180,7 +180,9 @@
   try {
     const res = await fetch("/api/items");
     if (!res.ok) throw new Error();
-    items = (await res.json()).items;
+    // Shuffle the gifts within each section, once per visit, so every gift gets its
+    // turn near the top. (The admin page keeps the editors' own order.)
+    items = (await res.json()).items.map((it) => ({ ...it, order: Math.random() }));
     if (!items.some((it) => G.priceValue(it.price) != null)) document.getElementById("budget").hidden = true;
     show();
     if (location.hash && location.hash !== "#favourites") document.getElementById(location.hash.slice(1))?.scrollIntoView();
